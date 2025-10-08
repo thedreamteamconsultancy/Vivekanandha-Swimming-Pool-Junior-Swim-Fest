@@ -125,19 +125,21 @@ Please keep this receipt for reference
         <Button
           variant="outline"
           onClick={handleDownloadReceipt}
-          className="flex-1"
+          className="flex-1 w-full sm:w-auto min-h-[48px] sm:min-h-[44px]"
           size="lg"
         >
-          <Download className="mr-2 h-4 w-4" />
-          Download Receipt
+          <Download className="mr-2 h-4 w-4 flex-shrink-0" />
+          <span className="hidden sm:inline">Download Receipt</span>
+          <span className="sm:hidden">Download</span>
         </Button>
         <Button
           onClick={() => navigate('/')}
-          className="flex-1"
+          className="flex-1 w-full sm:w-auto min-h-[48px] sm:min-h-[44px]"
           size="lg"
         >
-          <Home className="mr-2 h-4 w-4" />
-          Back to Home
+          <Home className="mr-2 h-4 w-4 flex-shrink-0" />
+          <span className="hidden sm:inline">Back to Home</span>
+          <span className="sm:hidden">Home</span>
         </Button>
       </div>
     </div>
