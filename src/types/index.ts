@@ -29,6 +29,7 @@ export interface RegistrationData {
     upiLink: string;
     qrUrl: string;
     utr?: string;
+    paymentScreenshotUrl?: string;
   };
 }
 
@@ -57,6 +58,7 @@ export interface Registration {
     upiLink: string;
     qrUrl: string;
     utr?: string;
+    paymentScreenshotUrl?: string;
   };
   invitationId?: string;
   approvedAt?: string;

@@ -7,16 +7,21 @@ const PAYEE_PHONE = '6303075443';
  * Generates a UPI payment link with fixed amount (non-editable)
  * Format: upi://pay?pa=UPI_ID&pn=NAME&am=AMOUNT&cu=INR&tn=NOTE
  */
-export const generateUPILink = (amount: number, regID: string): string => {
+export const generateUPILink = (amount: number, regID: string, participantName?: string): string => {
   // Ensure amount is a valid number with 2 decimal places
   const fixedAmount = Number(amount).toFixed(2);
+  
+  // Include participant name in transaction note if provided
+  const note = participantName 
+    ? `Swim Fest ${regID} - ${participantName}`
+    : `Swim Fest Registration ${regID}`;
   
   const params = new URLSearchParams({
     pa: UPI_ID,                                    // Payment Address
     pn: PAYEE_NAME,                                // Payee Name
     am: fixedAmount,                               // Amount (fixed, non-editable)
     cu: 'INR',                                     // Currency
-    tn: `Swim Fest Registration ${regID}`,        // Transaction Note
+    tn: note,                                      // Transaction Note with participant name
   });
   
   return `upi://pay?${params.toString()}`;

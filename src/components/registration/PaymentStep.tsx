@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Alert, AlertDescription } from '@/components/ui/alert';
@@ -9,8 +10,9 @@ import { Separator } from '@/components/ui/separator';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { generateUPILink, generateQRCode, getUPIDetails } from '@/lib/upi';
+import { uploadToCloudinary, validateFile } from '@/lib/cloudinary';
 import { REGISTRATION_FEE, PER_EVENT_FEE, EVENTS } from '@/data/events';
-import { ArrowLeft, Loader2, QrCode, Smartphone, Copy, Check, AlertCircle, Info, CreditCard, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, Loader2, QrCode, Smartphone, Copy, Check, AlertCircle, Info, CreditCard, ShieldCheck, Upload, CheckCircle, Image } from 'lucide-react';
 import { RegistrationData } from '@/types';
 import { toast } from 'sonner';
 
@@ -31,6 +33,8 @@ const PaymentStep = ({ data, onUpdate, onNext, onBack }: Props) => {
   const [registrationId, setRegistrationId] = useState('');
   const [copied, setCopied] = useState(false);
   const [qrError, setQrError] = useState(false);
+  const [paymentScreenshot, setPaymentScreenshot] = useState<string>('');
+  const [uploadingScreenshot, setUploadingScreenshot] = useState(false);
 
   // Calculate fees dynamically based on selected events
   const eventsFee = data.selectedEvents.length * PER_EVENT_FEE;
@@ -61,8 +65,8 @@ const PaymentStep = ({ data, onUpdate, onNext, onBack }: Props) => {
       const regID = `SWIM${Date.now().toString().slice(-8)}`;
       setRegistrationId(regID);
       
-      // Generate UPI payment link and QR
-      const upiLinkGenerated = generateUPILink(totalAmount, regID);
+      // Generate UPI payment link and QR with participant name
+      const upiLinkGenerated = generateUPILink(totalAmount, regID, data.studentName);
       const qrCodeGenerated = await generateQRCode(upiLinkGenerated);
 
       // Update payment reference in state
@@ -88,6 +92,26 @@ const PaymentStep = ({ data, onUpdate, onNext, onBack }: Props) => {
     }
   };
 
+  const handleScreenshotUpload = async (file: File) => {
+    const validation = validateFile(file);
+    if (!validation.valid) {
+      toast.error(validation.error);
+      return;
+    }
+
+    setUploadingScreenshot(true);
+    try {
+      const url = await uploadToCloudinary(file);
+      setPaymentScreenshot(url);
+      toast.success('Payment screenshot uploaded successfully');
+    } catch (error) {
+      console.error('Screenshot upload error:', error);
+      toast.error('Failed to upload screenshot. Please try again.');
+    } finally {
+      setUploadingScreenshot(false);
+    }
+  };
+
   const handlePaymentComplete = () => {
     setShowPaymentModal(false);
     setShowUtrModal(true);
@@ -99,9 +123,14 @@ const PaymentStep = ({ data, onUpdate, onNext, onBack }: Props) => {
       return;
     }
 
+    if (!paymentScreenshot) {
+      toast.error('Please upload payment screenshot');
+      return;
+    }
+
     setLoading(true);
     try {
-      // Create registration document with UTR
+      // Create registration document with UTR and payment screenshot
       await addDoc(collection(db, 'registrations'), {
         regID: registrationId,
         studentName: data.studentName,
@@ -110,6 +139,7 @@ const PaymentStep = ({ data, onUpdate, onNext, onBack }: Props) => {
         address: data.address,
         phone: data.phone,
         email: data.email || '',
+        gender: data.gender || '',
         ageGroup: data.ageGroup,
         selectedEvents: data.selectedEvents,
         attachments: {
@@ -126,18 +156,20 @@ const PaymentStep = ({ data, onUpdate, onNext, onBack }: Props) => {
           upiLink,
           qrUrl: qrCode,
           utr: utrNumber.trim(),
+          paymentScreenshotUrl: paymentScreenshot,
         },
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
       });
 
-      // Update local state with UTR
+      // Update local state with UTR and payment screenshot
       onUpdate({
         paymentRef: {
           txnToken: registrationId,
           upiLink,
           qrUrl: qrCode,
           utr: utrNumber.trim(),
+          paymentScreenshotUrl: paymentScreenshot,
         },
       });
 
@@ -489,6 +521,90 @@ const PaymentStep = ({ data, onUpdate, onNext, onBack }: Props) => {
               </div>
             </div>
 
+            {/* Payment Screenshot Upload */}
+            <div className="space-y-3">
+              <Label className="text-sm font-semibold flex items-center gap-2">
+                <Image className="h-4 w-4" />
+                Payment Screenshot
+                <span className="text-destructive">*</span>
+                <Badge variant="secondary" className="text-xs">Required</Badge>
+              </Label>
+              
+              <div className="border-2 border-dashed rounded-lg p-4 text-center hover:border-primary transition-smooth">
+                {paymentScreenshot ? (
+                  <div className="space-y-3">
+                    <CheckCircle className="h-10 w-10 text-success mx-auto" />
+                    <p className="text-sm font-medium text-success">Screenshot uploaded successfully</p>
+                    <div className="relative border rounded-lg overflow-hidden max-w-[200px] mx-auto">
+                      <img 
+                        src={paymentScreenshot} 
+                        alt="Payment Screenshot" 
+                        className="w-full h-auto"
+                      />
+                    </div>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        const input = document.getElementById('payment-screenshot-upload') as HTMLInputElement;
+                        input?.click();
+                      }}
+                    >
+                      Replace Screenshot
+                    </Button>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    <Upload className="h-10 w-10 text-muted-foreground mx-auto" />
+                    <div>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        disabled={uploadingScreenshot}
+                        onClick={() => {
+                          const input = document.getElementById('payment-screenshot-upload') as HTMLInputElement;
+                          input?.click();
+                        }}
+                      >
+                        {uploadingScreenshot ? (
+                          <>
+                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                            Uploading...
+                          </>
+                        ) : (
+                          <>
+                            <Upload className="mr-2 h-4 w-4" />
+                            Upload Screenshot
+                          </>
+                        )}
+                      </Button>
+                      <p className="text-xs text-muted-foreground mt-2">
+                        JPG, PNG (max 5MB)
+                      </p>
+                    </div>
+                  </div>
+                )}
+                <input
+                  id="payment-screenshot-upload"
+                  type="file"
+                  accept="image/jpeg,image/jpg,image/png"
+                  className="hidden"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file) handleScreenshotUpload(file);
+                  }}
+                />
+              </div>
+              
+              <Alert className="bg-amber-50 border-amber-200">
+                <Info className="h-4 w-4 text-amber-600" />
+                <AlertDescription className="text-xs text-amber-900">
+                  Please upload a screenshot showing the successful payment transaction from your UPI app.
+                </AlertDescription>
+              </Alert>
+            </div>
+
             {/* Action Buttons */}
             <div className="flex gap-3 pt-2">
               <Button 
@@ -496,6 +612,7 @@ const PaymentStep = ({ data, onUpdate, onNext, onBack }: Props) => {
                 onClick={() => {
                   setShowUtrModal(false);
                   setUtrNumber('');
+                  setPaymentScreenshot('');
                 }}
                 className="flex-1"
                 disabled={loading}
@@ -505,7 +622,7 @@ const PaymentStep = ({ data, onUpdate, onNext, onBack }: Props) => {
               <Button 
                 onClick={handleSubmitUtr}
                 className="flex-1 bg-success hover:bg-success/90"
-                disabled={loading || !utrNumber.trim()}
+                disabled={loading || !utrNumber.trim() || !paymentScreenshot}
                 size="lg"
               >
                 {loading ? (

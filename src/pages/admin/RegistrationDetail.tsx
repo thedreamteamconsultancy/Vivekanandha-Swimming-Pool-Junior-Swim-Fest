@@ -561,7 +561,7 @@ Kulai Cheruvu Park, Kakinada`;
             <CardHeader>
               <CardTitle>Payment Information</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-3">
+            <CardContent className="space-y-4">
               <div>
                 <Label className="text-muted-foreground">Payment Status</Label>
                 <Badge className="mt-1">{registration.paymentStatus}</Badge>
@@ -570,6 +570,25 @@ Kulai Cheruvu Park, Kakinada`;
                 <div>
                   <Label className="text-muted-foreground">UTR / Transaction ID</Label>
                   <p className="font-mono font-semibold">{registration.paymentRef.utr}</p>
+                </div>
+              )}
+              {registration.paymentRef?.paymentScreenshotUrl && (
+                <div className="space-y-2">
+                  <Label className="text-muted-foreground">Payment Screenshot</Label>
+                  <div 
+                    className="relative border-2 rounded-lg overflow-hidden cursor-pointer hover:border-primary transition-colors group"
+                    onClick={() => setShowDocumentModal({ type: 'payment', url: registration.paymentRef?.paymentScreenshotUrl || '' })}
+                  >
+                    <img 
+                      src={registration.paymentRef.paymentScreenshotUrl} 
+                      alt="Payment Screenshot" 
+                      className="w-full h-32 object-cover"
+                    />
+                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+                      <Eye className="h-6 w-6 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
+                    </div>
+                  </div>
+                  <p className="text-xs text-muted-foreground">Click to view full size</p>
                 </div>
               )}
             </CardContent>
@@ -961,7 +980,11 @@ Kulai Cheruvu Park, Kakinada`;
           <DialogHeader className="p-6 pb-4">
             <div className="flex items-center justify-between">
               <DialogTitle className="text-lg">
-                {showDocumentModal?.type === 'aadhaar' ? 'Aadhaar Card' : 'Date of Birth Proof'}
+                {showDocumentModal?.type === 'aadhaar' 
+                  ? 'Aadhaar Card' 
+                  : showDocumentModal?.type === 'payment'
+                  ? 'Payment Screenshot'
+                  : 'Date of Birth Proof'}
               </DialogTitle>
               <Button
                 variant="ghost"
@@ -977,7 +1000,11 @@ Kulai Cheruvu Park, Kakinada`;
             {showDocumentModal?.url && (
               <img 
                 src={showDocumentModal.url} 
-                alt={showDocumentModal.type === 'aadhaar' ? 'Aadhaar Card' : 'DOB Proof'} 
+                alt={showDocumentModal.type === 'aadhaar' 
+                  ? 'Aadhaar Card' 
+                  : showDocumentModal.type === 'payment'
+                  ? 'Payment Screenshot'
+                  : 'DOB Proof'} 
                 className="w-full h-auto object-contain rounded-lg"
               />
             )}

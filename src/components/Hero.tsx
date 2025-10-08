@@ -64,10 +64,10 @@ const Hero = () => {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-primary-foreground/80 mb-6 sm:mb-8 px-4">
           <div className="flex items-center gap-2">
             <Calendar className="w-4 h-4 sm:w-5 sm:h-5" />
-            <span className="text-xs sm:text-sm md:text-base">Date to be announced</span>
+            <span className="text-xs sm:text-sm md:text-base font-semibold">12th October 2025</span>
           </div>
           <span className="hidden sm:inline">|</span>
-          <span className="text-xs sm:text-sm md:text-base">Kulai Cheruvu Swimming Pool, Kakinada</span>
+          <span className="text-xs sm:text-sm md:text-base">Swami Vivekananda Swimming Pool, Kulai Cheruvu Park, Kakinada</span>
         </div>
 
         <div className="bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 rounded-lg p-3 sm:p-4 mb-6 sm:mb-8 max-w-2xl mx-auto">
