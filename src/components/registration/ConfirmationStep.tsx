@@ -3,6 +3,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { CheckCircle, Download, Home } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { RegistrationData } from '@/types';
+import { toast } from 'sonner';
 
 interface Props {
   data: RegistrationData;
@@ -12,35 +13,145 @@ const ConfirmationStep = ({ data }: Props) => {
   const navigate = useNavigate();
 
   const handleDownloadReceipt = () => {
-    // Generate a simple text receipt
-    const receipt = `
-VIVEKANANDHA SWIMMING POOL JUNIOR SWIM FEST
-Registration Receipt
-=====================================
+    try {
+      // Create a canvas element
+      const canvas = document.createElement('canvas');
+      canvas.width = 800;
+      canvas.height = 1000;
+      const ctx = canvas.getContext('2d');
+      
+      if (!ctx) {
+        toast.error('Failed to generate receipt');
+        return;
+      }
 
-Registration ID: ${data.regID}
-Student Name: ${data.studentName}
-Father's Name: ${data.fatherName}
-Age Group: ${data.ageGroup}
-Contact: ${data.phone}
-Email: ${data.email || 'N/A'}
+      // Set background
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-Events Selected: ${data.selectedEvents.length}
-Total Amount: ₹${data.registrationFee + data.eventsFee}
+      // Add border
+      ctx.strokeStyle = '#0066cc';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
 
-Payment Status: Awaiting Verification
+      // Header - Title
+      ctx.fillStyle = '#0066cc';
+      ctx.fillRect(20, 20, canvas.width - 40, 120);
+      
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 24px Arial';
+      ctx.textAlign = 'center';
+      ctx.fillText('VIVEKANANDHA SWIMMING POOL', canvas.width / 2, 60);
+      ctx.fillText('JUNIOR SWIM FEST', canvas.width / 2, 95);
+      ctx.font = 'bold 18px Arial';
+      ctx.fillText('Registration Receipt', canvas.width / 2, 125);
 
-=====================================
-Please keep this receipt for reference
-`;
+      // Reset text alignment
+      ctx.textAlign = 'left';
+      let yPos = 180;
 
-    const blob = new Blob([receipt], { type: 'text/plain' });
-    const url = window.URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `receipt-${data.regID}.txt`;
-    a.click();
-    window.URL.revokeObjectURL(url);
+      // Helper function to draw field
+      const drawField = (label: string, value: string, y: number) => {
+        ctx.fillStyle = '#666666';
+        ctx.font = '16px Arial';
+        ctx.fillText(label, 50, y);
+        
+        ctx.fillStyle = '#000000';
+        ctx.font = 'bold 18px Arial';
+        ctx.fillText(value, 50, y + 25);
+        
+        // Divider line
+        ctx.strokeStyle = '#e0e0e0';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(40, y + 40);
+        ctx.lineTo(canvas.width - 40, y + 40);
+        ctx.stroke();
+        
+        return y + 65;
+      };
+
+      // Draw fields
+      yPos = drawField('Registration ID', data.regID || 'N/A', yPos);
+      yPos = drawField('Student Name', data.studentName, yPos);
+      yPos = drawField('Father\'s Name', data.fatherName, yPos);
+      yPos = drawField('Age Group', data.ageGroup, yPos);
+      yPos = drawField('Contact Number', data.phone, yPos);
+      yPos = drawField('Email', data.email || 'N/A', yPos);
+      yPos = drawField('Events Selected', `${data.selectedEvents.length} event(s)`, yPos);
+      
+      // Amount section with highlight
+      ctx.fillStyle = '#f0f9ff';
+      ctx.fillRect(30, yPos, canvas.width - 60, 80);
+      ctx.strokeStyle = '#0066cc';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(30, yPos, canvas.width - 60, 80);
+      
+      ctx.fillStyle = '#0066cc';
+      ctx.font = 'bold 20px Arial';
+      ctx.fillText('Total Amount Paid', 50, yPos + 30);
+      ctx.font = 'bold 32px Arial';
+      ctx.fillText(`₹${(data.registrationFee || 0) + (data.eventsFee || 0)}`, 50, yPos + 65);
+      
+      yPos += 100;
+
+      // Status section
+      ctx.fillStyle = '#fffbeb';
+      ctx.fillRect(30, yPos, canvas.width - 60, 60);
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(30, yPos, canvas.width - 60, 60);
+      
+      ctx.fillStyle = '#92400e';
+      ctx.font = '16px Arial';
+      ctx.fillText('Payment Status:', 50, yPos + 25);
+      ctx.font = 'bold 18px Arial';
+      ctx.fillText('Awaiting Verification', 50, yPos + 48);
+
+      yPos += 80;
+
+      // Footer section
+      ctx.fillStyle = '#f8f9fa';
+      ctx.fillRect(30, yPos, canvas.width - 60, 120);
+      
+      ctx.fillStyle = '#495057';
+      ctx.font = 'bold 16px Arial';
+      ctx.fillText('Important Information:', 50, yPos + 25);
+      ctx.font = '14px Arial';
+      ctx.fillText('• Keep this receipt for reference', 50, yPos + 50);
+      ctx.fillText('• Admin will verify payment within 24 hours', 50, yPos + 72);
+      ctx.fillText('• Show Registration ID at the event', 50, yPos + 94);
+
+      // Date footer
+      yPos += 140;
+      ctx.fillStyle = '#999999';
+      ctx.font = '12px Arial';
+      ctx.textAlign = 'center';
+      const date = new Date().toLocaleString('en-IN', {
+        dateStyle: 'long',
+        timeStyle: 'short'
+      });
+      ctx.fillText(`Generated on: ${date}`, canvas.width / 2, yPos);
+
+      // Convert canvas to blob and download
+      canvas.toBlob((blob) => {
+        if (blob) {
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `receipt-${data.regID}.png`;
+          a.click();
+          window.URL.revokeObjectURL(url);
+          toast.success('Receipt downloaded successfully!');
+        } else {
+          toast.error('Failed to generate receipt');
+        }
+      }, 'image/png');
+      
+    } catch (error) {
+      console.error('Receipt generation error:', error);
+      toast.error('Failed to download receipt');
+    }
   };
 
   return (

@@ -398,37 +398,35 @@ const PaymentStep = ({ data, onUpdate, onNext, onBack }: Props) => {
 
             {/* Action Buttons */}
             <div className="flex flex-col gap-2 sm:gap-3">
-              {/* Mobile Pay Button */}
-              <a
-                href={upiLink}
-                className="w-full"
-                target="_blank"
-                rel="noopener noreferrer"
+              {/* Copy UPI ID Button - Primary */}
+              <Button 
+                variant="default" 
+                size="lg"
+                onClick={() => copyToClipboard(upiDetails.upiId)}
+                className="w-full text-sm sm:text-base"
               >
-                <Button className="w-full text-sm sm:text-base" size="lg" variant="default">
-                  <Smartphone className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
-                  Open UPI App & Pay ₹{totalAmount}
-                </Button>
-              </a>
+                {copied ? (
+                  <>
+                    <Check className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
+                    UPI ID Copied!
+                  </>
+                ) : (
+                  <>
+                    <Copy className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
+                    Copy UPI ID ({upiDetails.upiId})
+                  </>
+                )}
+              </Button>
 
-              {/* Copy UPI Link */}
+              {/* Copy UPI Link - Secondary */}
               <Button 
                 variant="outline" 
                 size="sm"
                 onClick={() => copyToClipboard(upiLink)}
                 className="w-full text-sm"
               >
-                {copied ? (
-                  <>
-                    <Check className="mr-2 h-4 w-4 text-success" />
-                    Copied!
-                  </>
-                ) : (
-                  <>
-                    <Copy className="mr-2 h-4 w-4" />
-                    Copy UPI Link
-                  </>
-                )}
+                <Copy className="mr-2 h-4 w-4" />
+                Copy Full UPI Link
               </Button>
 
               {/* Payment Complete Button */}

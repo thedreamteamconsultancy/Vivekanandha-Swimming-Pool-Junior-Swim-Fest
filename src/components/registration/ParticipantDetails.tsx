@@ -22,6 +22,7 @@ const ParticipantDetails = ({ data, onUpdate, onNext }: Props) => {
 
     if (!data.studentName.trim()) newErrors.studentName = 'Student name is required';
     if (!data.fatherName.trim()) newErrors.fatherName = 'Father name is required';
+    if (!data.occupation.trim()) newErrors.occupation = 'Father\'s occupation is required';
     if (!data.address.trim()) newErrors.address = 'Address is required';
     if (!data.phone.trim()) {
       newErrors.phone = 'Contact number is required';
@@ -77,13 +78,17 @@ const ParticipantDetails = ({ data, onUpdate, onNext }: Props) => {
         </div>
 
         <div>
-          <Label htmlFor="occupation">Father's Occupation (Optional)</Label>
+          <Label htmlFor="occupation">Father's Occupation *</Label>
           <Input
             id="occupation"
             value={data.occupation}
             onChange={(e) => onUpdate({ occupation: e.target.value })}
             placeholder="Enter occupation"
+            className={errors.occupation ? 'border-destructive' : ''}
           />
+          {errors.occupation && (
+            <p className="text-sm text-destructive mt-1">{errors.occupation}</p>
+          )}
         </div>
 
         <div>
