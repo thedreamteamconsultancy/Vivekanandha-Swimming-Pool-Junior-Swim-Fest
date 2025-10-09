@@ -11,7 +11,7 @@ The payment system has been completely redesigned to be **secure, dynamic, and n
 ### 1. **Correct UPI Details**
 ```
 UPI ID:       6303075443@upi
-Payee Name:   Killy Uma Maheswari
+Payee Name:   Killi Uma Maheswari
 Phone:        6303075443
 Purpose:      Swim Fest Registration
 ```
@@ -105,7 +105,7 @@ upi://pay?pa=6303075443@upi&pn=Killy%20Uma%20Maheswari&am=300.00&cu=INR&tn=Swim%
 │  └──────────────────────────────────────────┘     │
 │  Scan with any UPI app                            │
 │                                                    │
-│  Pay To:      Killy Uma Maheswari                 │
+│  Pay To:      Killi Uma Maheswari                 │
 │  UPI ID:      6303075443@upi                      │
 │  Phone:       6303075443                          │
 │  Purpose:     Swim Fest Registration              │
@@ -167,7 +167,7 @@ upi://pay?pa=6303075443@upi&pn=Killy%20Uma%20Maheswari&am=300.00&cu=INR&tn=Swim%
 
 ### 3. **Recipient Lock**
 - UPI ID hardcoded: `6303075443@upi`
-- Name hardcoded: `Killy Uma Maheswari`
+- Name hardcoded: `Killi Uma Maheswari`
 - Cannot be modified by user
 - Displayed for transparency
 
@@ -189,7 +189,7 @@ upi://pay?pa=6303075443@upi&pn=Killy%20Uma%20Maheswari&am=300.00&cu=INR&tn=Swim%
    - Opens UPI app selector (if multiple apps)
    - Or directly opens default UPI app
    - Amount pre-filled: ₹300
-   - Recipient pre-filled: Killy Uma Maheswari
+   - Recipient pre-filled: Killi Uma Maheswari
    - Note pre-filled: "Swim Fest Registration..."
 5. User completes payment in UPI app
 6. Returns to browser
@@ -309,7 +309,7 @@ Admin Verifies Payment
 - [ ] QR code is clear and scannable
 - [ ] Scanning QR opens UPI app
 - [ ] Amount pre-filled correctly (₹300)
-- [ ] Recipient shows: Killy Uma Maheswari
+- [ ] Recipient shows: Killi Uma Maheswari
 - [ ] UPI ID shows: 6303075443@upi
 - [ ] Note includes Registration ID
 
@@ -403,7 +403,7 @@ Admin Verifies Payment
 - ❌ Limited mobile support
 
 ### After Fix:
-- ✅ Correct name: **Killy Uma Maheswari**
+- ✅ Correct name: **Killi Uma Maheswari**
 - ✅ Complete UPI ID: **6303075443@upi**
 - ✅ High-quality QR: **400×400 with error correction**
 - ✅ **Enhanced payment modal** with all details

@@ -17,7 +17,7 @@ const PAYEE_NAME = 'Killi Uma Mesherwari'; // Typo in name
 #### After:
 ```typescript
 const UPI_ID = '6303075443@upi'; // ✅ Correct format
-const PAYEE_NAME = 'Killy Uma Maheswari'; // ✅ Correct name
+const PAYEE_NAME = 'Killi Uma Maheswari'; // ✅ Correct name
 const PAYEE_PHONE = '6303075443'; // ✅ Added phone
 
 // Enhanced QR Code Generation
@@ -167,7 +167,7 @@ const upiLink = generateUPILink(totalAmount, registrationId);
 ```typescript
 // Hardcoded in upi.ts
 const UPI_ID = '6303075443@upi'; // Cannot be changed
-const PAYEE_NAME = 'Killy Uma Maheswari'; // Fixed
+const PAYEE_NAME = 'Killi Uma Maheswari'; // Fixed
 ```
 
 ### 3. Transaction Tracking:
@@ -324,7 +324,7 @@ dist/assets/index-CHYy7sQz.css   63.81 kB │ gzip:  11.24 kB
 ## 🎯 Key Achievements
 
 ### Technical:
-- ✅ Fixed UPI details (6303075443@upi, Killy Uma Maheswari)
+- ✅ Fixed UPI details (6303075443@upi, Killi Uma Maheswari)
 - ✅ Implemented dynamic calculation
 - ✅ Made amount non-editable
 - ✅ Enhanced QR code quality

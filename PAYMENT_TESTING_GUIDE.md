@@ -95,7 +95,7 @@ npm run dev
     - Text: "Scan with any UPI app"
     - Clear and scannable
   - **Payment Details:**
-    - Pay To: Killy Uma Maheswari
+    - Pay To: Killi Uma Maheswari
     - UPI ID: 6303075443@upi
     - Phone: 6303075443
     - Purpose: Swim Fest Registration
@@ -111,7 +111,7 @@ npm run dev
 
 #### Expected Result:
 - ✅ UPI app opens payment screen
-- ✅ Recipient: **Killy Uma Maheswari**
+- ✅ Recipient: **Killi Uma Maheswari**
 - ✅ UPI ID: **6303075443@upi**
 - ✅ Amount: **₹300** (locked, cannot edit)
 - ✅ Note: "Swim Fest Registration SWIM..."
@@ -129,7 +129,7 @@ npm run dev
 - ✅ UPI app opens automatically
 - ✅ Shows app picker if multiple UPI apps installed
 - ✅ Amount pre-filled: ₹300
-- ✅ Recipient pre-filled: Killy Uma Maheswari
+- ✅ Recipient pre-filled: Killi Uma Maheswari
 - ✅ Cannot edit amount
 - ✅ Can complete payment
 
@@ -356,7 +356,7 @@ Print this and check off each item:
 - [ ] QR code is clear (400×400)
 - [ ] Scanning QR opens UPI app
 - [ ] Amount is ₹300 in UPI app
-- [ ] Recipient is Killy Uma Maheswari
+- [ ] Recipient is Killi Uma Maheswari
 
 ### UPI Link:
 - [ ] "Open UPI App" button works

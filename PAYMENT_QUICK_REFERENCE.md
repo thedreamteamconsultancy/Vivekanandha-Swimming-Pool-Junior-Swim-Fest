@@ -5,7 +5,7 @@
 ```typescript
 // UPI Details
 UPI ID:       6303075443@upi
-Payee Name:   Killy Uma Maheswari
+Payee Name:   Killi Uma Maheswari
 Phone:        6303075443
 
 // Fee Structure
@@ -60,7 +60,7 @@ Maximum Events:    2
 
 ✅ **Recipient is FIXED**
 - UPI ID: 6303075443@upi
-- Name: Killy Uma Maheswari
+- Name: Killi Uma Maheswari
 - Cannot be changed
 
 ✅ **Verification Required**
@@ -74,7 +74,7 @@ Maximum Events:    2
 
 After payment in UPI app:
 1. Go to **Transaction History**
-2. Find the payment (₹300 to Killy Uma Maheswari)
+2. Find the payment (₹300 to Killi Uma Maheswari)
 3. Open transaction details
 4. Copy **UTR** or **Transaction ID**
 5. Usually 12 digits (e.g., 402418265394)

@@ -276,7 +276,7 @@ const PaymentStep = ({ data, onUpdate, onNext, onBack }: Props) => {
         <ShieldCheck className="h-4 w-4 text-green-600" />
         <AlertDescription className="text-xs text-green-900">
           <strong>Secure Payment:</strong> The payment amount is automatically calculated and cannot be 
-          modified. You'll pay exactly ₹{totalAmount} to <strong>Killy Uma Maheswari</strong> (UPI: 6303075443@upi).
+          modified. You'll pay exactly ₹{totalAmount} to <strong>Killi Uma Maheswari</strong> (UPI: umamaheswari.killi@ybl).
         </AlertDescription>
       </Alert>
 

@@ -20,7 +20,7 @@ A complete registration management system with **secure payment processing**, ap
 ### Key Features:
 - ✨ **Dynamic Amount Calculation** - Auto-calculates based on events (₹100 registration + ₹100 per event)
 - ✨ **Non-Editable Amount** - Locked and secure, cannot be modified
-- ✨ **Correct UPI Details** - 6303075443@upi (Killy Uma Maheswari)
+- ✨ **Correct UPI Details** - 6303075443@upi (Killi Uma Maheswari)
 - ✨ **High-Quality QR Codes** - 400×400 with error correction
 - ✨ **Multiple Payment Methods** - QR scan, direct UPI app, or copy link
 - ✨ **Mobile & Desktop Optimized** - Works seamlessly on all devices
@@ -96,7 +96,7 @@ npm run dev
 ### UPI Details:
 ```
 UPI ID:       6303075443@upi
-Payee Name:   Killy Uma Maheswari
+Payee Name:   Killi Uma Maheswari
 Phone:        6303075443
 ```
 

@@ -1,6 +1,6 @@
 // UPI Payment Configuration - DO NOT MODIFY
-const UPI_ID = '6303075443@ybl';
-const PAYEE_NAME = 'Killy Uma Maheswari';
+const UPI_ID = 'umamaheswari.killi@ybl';
+const PAYEE_NAME = 'Killi Uma Maheswari';
 const PAYEE_PHONE = '6303075443';
 
 /**

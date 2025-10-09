@@ -254,7 +254,7 @@ const handleDownloadReceipt = () => {
 │  [Scan with any UPI app]             │
 │                                      │
 │  Payment Details:                    │
-│  Pay To: Killy Uma Maheswari         │
+│  Pay To: Killi Uma Maheswari         │
 │  UPI ID: 6303075443@ybl              │
 │  Phone: 6303075443                   │
 │                                      │
@@ -465,7 +465,7 @@ const copyToClipboard = async (text: string) => {
 4. Go to "Pay to UPI ID"
 5. Paste: `6303075443@ybl`
 6. Enter amount: ₹300
-7. Verify payee: Killy Uma Maheswari
+7. Verify payee: Killi Uma Maheswari
 8. Complete payment
 
 #### Mobile Test:
