@@ -67,3 +67,17 @@ export const AGE_GROUPS = ["U-6", "U-8", "U-10", "U-12", "U-14"];
 export const REGISTRATION_FEE = 100;
 export const PER_EVENT_FEE = 100;
 export const MAX_EVENTS_PER_PERSON = 2;
+
+/**
+ * Get maximum events allowed for a specific age group
+ * @param ageGroup - The age group (U-6, U-8, U-10, U-12, U-14)
+ * @returns Maximum number of events allowed
+ */
+export const getMaxEventsForAgeGroup = (ageGroup: string): number => {
+  // U-10, U-12, U-14 can select 3 events
+  if (ageGroup === "U-10" || ageGroup === "U-12" || ageGroup === "U-14") {
+    return 3;
+  }
+  // U-6, U-8 can select 2 events (default)
+  return 2;
+};

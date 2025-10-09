@@ -4,7 +4,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Alert, AlertDescription } from '@/components/ui/alert';
-import { EVENTS, MAX_EVENTS_PER_PERSON, PER_EVENT_FEE } from '@/data/events';
+import { EVENTS, MAX_EVENTS_PER_PERSON, PER_EVENT_FEE, getMaxEventsForAgeGroup } from '@/data/events';
 import { ArrowLeft, ArrowRight, AlertCircle } from 'lucide-react';
 import { RegistrationData } from '@/types';
 import { toast } from 'sonner';
@@ -18,6 +18,9 @@ interface Props {
 
 const EventSelection = ({ data, onUpdate, onNext, onBack }: Props) => {
   const [error, setError] = useState('');
+  
+  // Get max events allowed for current age group
+  const maxEventsAllowed = getMaxEventsForAgeGroup(data.ageGroup);
   
   // Filter events by age group and gender
   const availableEvents = EVENTS.filter((event) => {
@@ -50,9 +53,9 @@ const EventSelection = ({ data, onUpdate, onNext, onBack }: Props) => {
       });
       setError('');
     } else {
-      if (currentEvents.length >= MAX_EVENTS_PER_PERSON) {
-        toast.error(`Maximum ${MAX_EVENTS_PER_PERSON} events allowed`, {
-          description: `You can only select up to ${MAX_EVENTS_PER_PERSON} events per registration. Please deselect an event first.`,
+      if (currentEvents.length >= maxEventsAllowed) {
+        toast.error(`Maximum ${maxEventsAllowed} events allowed`, {
+          description: `You can only select up to ${maxEventsAllowed} events per registration. Please deselect an event first.`,
           duration: 4000,
         });
         return;
@@ -79,10 +82,10 @@ const EventSelection = ({ data, onUpdate, onNext, onBack }: Props) => {
           <AlertCircle className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
           <div className="space-y-1">
             <p className="text-sm font-medium">
-              Selected: {data.selectedEvents.length} / {MAX_EVENTS_PER_PERSON} events
+              Selected: {data.selectedEvents.length} / {maxEventsAllowed} events
             </p>
             <p className="text-xs text-muted-foreground">
-              Maximum {MAX_EVENTS_PER_PERSON} events per participant • Each event costs ₹{PER_EVENT_FEE}
+              Maximum {maxEventsAllowed} events per participant • Each event costs ₹{PER_EVENT_FEE}
             </p>
           </div>
         </div>
